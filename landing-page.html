@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Landing Page Builder - CPA & Affiliate Marketing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #ff6b6b;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cta-button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .email-capture {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .email-form {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .email-input {
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            font-size: 1em;
+            min-width: 250px;
+            outline: none;
+        }
+        
+        .email-input:focus {
+            border-color: #667eea;
+        }
+        
+        .submit-btn {
+            background: #4ecdc4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background: #45b7aa;
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .email-form {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .email-input {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🚀 Start Your CPA Marketing Empire</h1>
+            <p>Learn the proven system to make $100-500/day with zero investment</p>
+            <a href="#signup" class="cta-button">Get FREE Training Now!</a>
+        </header>
+        
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Zero Investment Required</h3>
+                <p>Start with absolutely no money down. Use only free tools and platforms to build your income stream.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Instant Results</h3>
+                <p>Start earning from day 1 with our proven CPA and affiliate marketing strategies.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>High-Converting Offers</h3>
+                <p>Access to the best CPA networks and affiliate programs that actually pay.</p>
+            </div>
+        </section>
+        
+        <div class="email-capture" id="signup">
+            <h2>Get Your FREE CPA Marketing Starter Kit</h2>
+            <p>Join 10,000+ successful marketers who started with $0 and now earn 6-figures</p>
+            
+            <form class="email-form" onsubmit="captureEmail(event)">
+                <input type="email" class="email-input" placeholder="Enter your email address" required>
+                <button type="submit" class="submit-btn">Get Free Training</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        function captureEmail(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('.email-input').value;
+            
+            // Store email (in real implementation, send to your email service)
+            localStorage.setItem('userEmail', email);
+            
+            // Show success message
+            alert('Thank you! Check your email for the free training materials.');
+            
+            // Redirect to affiliate offer or next step
+            // window.location.href = 'your-affiliate-link-here';
+        }
+        
+        // Simple analytics tracking
+        function trackEvent(eventName) {
+            console.log('Event tracked:', eventName);
+            // In real implementation, send to Google Analytics or similar
+        }
+        
+        // Track page views
+        trackEvent('page_view');
+        
+        // Track button clicks
+        document.querySelectorAll('.cta-button, .submit-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                trackEvent('button_click');
+            });
+        });
+    </script>
+</body>
+</html>
